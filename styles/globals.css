@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base layer */
+@layer base {
+  :root {
+    --radius: 0.75rem;
+  }
+  html, body {
+    height: 100%;
+  }
+  body {
+    @apply bg-gradient-to-b from-neutral-50 to-white text-neutral-900 antialiased;
+  }
+}
+
+/* Components layer */
+@layer components {
+  .card {
+    @apply rounded-2xl border border-neutral-200 bg-white shadow-sm;
+  }
+  .card-body {
+    @apply p-6 sm:p-8;
+  }
+  .muted {
+    @apply text-sm text-neutral-600;
+  }
+  .heading {
+    @apply text-2xl font-semibold;
+  }
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2;
+  }
+}

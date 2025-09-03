@@ -1,0 +1,30 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Animation keyframes for background */
+@keyframes gradient-move {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@layer base {
+  :root { --radius: 1rem; }
+  html, body { height: 100%; }
+  body {
+    @apply text-neutral-900 antialiased;
+    background: linear-gradient(-45deg, #e0f2fe, #bae6fd, #93c5fd, #e0f2fe);
+    background-size: 400% 400%;
+    animation: gradient-move 18s ease infinite;
+  }
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-white/70 bg-white/80 backdrop-blur-md shadow; }
+  .card-body { @apply p-6 sm:p-8; }
+  .muted { @apply text-sm text-neutral-600; }
+  .heading { @apply text-2xl font-semibold; }
+  .focus-ring { @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2; }
+  .brand-chip { @apply inline-flex items-center gap-2 rounded-2xl bg-sky-600 px-3 py-1 text-xs font-medium text-white shadow; }
+}
